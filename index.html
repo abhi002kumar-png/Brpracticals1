@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Branching Practical</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #24292f;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #161b22;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #c9d1d9;
+        }
+
+        nav {
+            background: #24292f;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #58a6ff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #0969da;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            margin: 15px 0 8px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        code {
+            background: #eaeef2;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #161b22;
+            color: #c9d1d9;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        .highlight {
+            background: #ddf4ff;
+            border-left: 4px solid #0969da;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .flow {
+            text-align: center;
+            font-weight: bold;
+            color: #0969da;
+            padding: 15px;
+            background: #f0f6fc;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: #161b22;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media(max-width:600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>GitHub Branching Practical</h1>
+    <p>Learn Git Branching, Merging and Collaboration</p>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#commands">Commands</a>
+    <a href="#practical">Practical</a>
+    <a href="#workflow">Workflow</a>
+</nav>
+
+<div class="container">
+
+    <section class="card" id="overview">
+        <h2>1. What is Git Branching?</h2>
+        <p>
+            Branching in Git allows developers to work on different
+            features or bug fixes without modifying the main branch.
+            Each branch maintains its own development history.
+        </p>
+
+        <h3>Why do we use branches?</h3>
+        <ul>
+            <li>Develop new features independently.</li>
+            <li>Fix bugs without affecting production code.</li>
+            <li>Allow multiple developers to work simultaneously.</li>
+            <li>Test changes before merging into the main branch.</li>
+            <li>Maintain a clean development workflow.</li>
+        </ul>
+    </section>
+
+    <section class="card" id="commands">
+        <h2>2. Important Git Branch Commands</h2>
+
+        <h3>Check Current Branch</h3>
+        <pre>git branch</pre>
+
+        <h3>Create a New Branch</h3>
+        <pre>git branch feature-branch</pre>
+
+        <h3>Switch to a Branch</h3>
+        <pre>git switch feature-branch</pre>
+
+        <h3>Create and Switch to a New Branch</h3>
+        <pre>git switch -c feature-branch</pre>
+
+        <h3>Push New Branch to GitHub</h3>
+        <pre>git push -u origin feature-branch</pre>
+
+        <h3>List All Branches</h3>
+        <pre>git branch -a</pre>
+
+        <h3>Delete a Local Branch</h3>
+        <pre>git branch -d feature-branch</pre>
+    </section>
+
+    <section class="card" id="practical">
+        <h2>3. Step-by-Step Branching Practical</h2>
+
+        <h3>Step 1: Create a Git Repository</h3>
+        <pre>
+mkdir GitHub-Practical
+cd GitHub-Practical
+git init
+        </pre>
+
+        <h3>Step 2: Create an HTML File</h3>
+        <pre>
+echo "# GitHub Branching Practical" > README.md
+git add .
+git commit -m "Initial commit"
+        </pre>
+
+        <h3>Step 3: Rename Main Branch</h3>
+        <pre>git branch -M main</pre>
+
+        <h3>Step 4: Connect GitHub Repository</h3>
+        <pre>
+git remote add origin YOUR_GITHUB_REPOSITORY_URL
+git push -u origin main
+        </pre>
+
+        <h3>Step 5: Create a New Branch</h3>
+        <pre>git switch -c development</pre>
+
+        <h3>Step 6: Make Changes</h3>
+        <pre>
+echo "This is my development branch" > branch.txt
+git add .
+git commit -m "Added development branch file"
+        </pre>
+
+        <h3>Step 7: Push Development Branch</h3>
+        <pre>git push -u origin development</pre>
+
+        <h3>Step 8: Switch Back to Main</h3>
+        <pre>git switch main</pre>
+
+        <h3>Step 9: Merge Development into Main</h3>
+        <pre>
+git merge development
+git push origin main
+        </pre>
+
+        <div class="highlight">
+            <strong>Note:</strong> For a team-based workflow, create a
+            Pull Request on GitHub and review the changes before merging.
+        </div>
+    </section>
+
+    <section class="card" id="workflow">
+        <h2>4. Git Branching Workflow</h2>
+
+        <div class="flow">
+            MAIN BRANCH
+            <br>↓
+            <br>Create Development Branch
+            <br>↓
+            <br>Make Code Changes
+            <br>↓
+            <br>Git Add & Commit
+            <br>↓
+            <br>Push Branch to GitHub
+            <br>↓
+            <br>Create Pull Request
+            <br>↓
+            <br>Review & Approve
+            <br>↓
+            <br>Merge into Main
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>5. Git Branching Best Practices</h2>
+        <ul>
+            <li>Keep the main branch stable.</li>
+            <li>Use meaningful branch names.</li>
+            <li>Commit changes regularly.</li>
+            <li>Pull the latest changes before starting work.</li>
+            <li>Review code before merging.</li>
+            <li>Delete branches after successful merging when no longer needed.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>6. Practical Learning Outcome</h2>
+        <p>After completing this practical, you will be able to:</p>
+        <ul>
+            <li>Create and manage Git branches.</li>
+            <li>Switch between main and development branches.</li>
+            <li>Commit and push code to GitHub.</li>
+            <li>Merge branches.</li>
+            <li>Understand Pull Requests and collaboration.</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>GitHub Practical Lab | Learn • Practice • Deploy</p>
+    <p>Created for Git & GitHub Learning</p>
+</footer>
+
+</body>
+</html>
